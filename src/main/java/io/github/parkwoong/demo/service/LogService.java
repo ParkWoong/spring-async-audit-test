@@ -2,19 +2,20 @@ package io.github.parkwoong.demo.service;
 
 import io.github.parkwoong.demo.infra.entity.RequestLog;
 import io.github.parkwoong.demo.infra.repository.ApiRequestLogRepository;
+import lombok.RequiredArgsConstructor;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class LogService {
 
     @Value("${logging.request}")
     private boolean loggingRequest;
 
-    @Autowired private ApiRequestLogRepository logRepository;
+    private final ApiRequestLogRepository logRepository;
 
     @Async
     public void logRequest(

@@ -4,15 +4,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import io.github.parkwoong.demo.service.LogService;
 
+import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.TestConstructor;
 
 @SpringBootTest
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
 class LogServiceTest {
-    @Autowired private LogService service;
-    @Autowired private JdbcTemplate jdbc;
+    private final LogService service;
+    private final JdbcTemplate jdbc;
 
     @Test
     void originalAsyncServiceWritesToDatabase() throws InterruptedException {
